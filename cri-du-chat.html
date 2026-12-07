@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sindromul Cri du Chat – mutații cromozomiale</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet"><style>
+:root{--bg:#f0f2ea;--fg:#10261b;--mut:#53655a;--st:#007a52;--am:#ff48b0;--bd:#cfd8c9;--pn:#fbfcf7;--on:#fff;--ok:#0b7a3e;--no:#c4162a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2a1f;--fg:#eaf5ee;--mut:#9bb8a8;--st:#5ee3a0;--am:#ff6fbd;--bd:#24493a;--pn:#143629;--on:#0d2a1f;--ok:#6ee7a0;--no:#ff8a8a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d2a1f;--fg:#eaf5ee;--mut:#9bb8a8;--st:#5ee3a0;--am:#ff6fbd;--bd:#24493a;--pn:#143629;--on:#0d2a1f;--ok:#6ee7a0;--no:#ff8a8a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,820px)}
+.rail{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;background:#0b2e22;color:#eaf5ee;border-right:3px solid var(--fg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 28px}
+.rail .body{fill:#5ee3a0}.rail .band{stroke:#0b2e22}.rail svg text{fill:#eaf5ee}.rail .tip{fill:#ff48b0}
+.cap{margin:16px 0 0;font-size:.9rem;color:#b9d3c4;max-width:30ch}
+@media(max-width:900px){.wrap{display:block}.rail{position:static;height:auto;border-right:0;border-bottom:3px solid var(--fg);padding:24px 20px}.rail svg{max-width:240px}}
+main{padding:8px 28px 56px}
+@media(max-width:560px){main{padding:8px 18px 48px}}
+h1{font:800 clamp(2rem,5vw,3.4rem)/1.04 "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;margin:.3em 0;overflow-wrap:anywhere}
+h2{display:block;width:fit-content;max-width:100%;font:800 clamp(1.15rem,3vw,1.6rem)/1.25 "Unbounded",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 .7em;padding:.3em .6em;background:var(--am);color:#12261c;box-shadow:4px 4px 0 var(--fg);transform:rotate(-1deg)}
+section{margin-top:56px;padding-top:28px;border-top:3px solid var(--fg)}
+p{max-width:64ch;margin:.5em 0}
+.mut{color:var(--mut)}
+.hero{padding:12px 0 8px}
+.lead{font-size:1.25rem;color:var(--mut);max-width:30ch}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:20px 0 4px;font-size:.95rem}
+.top a{color:var(--fg);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.top a:hover{border-color:var(--am)}.top button{margin-left:auto}
+svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.body{fill:var(--st)}.band{stroke:var(--bg);opacity:.28;fill:none}
+.tip{fill:var(--am);transition:transform .9s,opacity .9s}
+.tip.gone{transform:translateY(-16px);opacity:.18}
+#lost{opacity:0;transition:opacity .6s}#lost.on{opacity:1}
+svg text{fill:var(--fg);font:14px "Bricolage Grotesque",sans-serif}svg .it{font:italic 19px Georgia,serif}
+.btn{background:var(--pn);border:2px solid var(--fg);color:var(--fg);border-radius:0;padding:6px 14px;font:600 .9rem "Bricolage Grotesque",sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--fg);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--fg)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--fg)}
+.btn.on{background:var(--st);color:var(--on)}
+.btn.big{background:var(--am);color:#12261c;border-color:#12261c;box-shadow:4px 4px 0 #eaf5ee;margin:20px 0 0;padding:10px 18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:16px 4px 16px 0}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.fx{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--fg);border:2px solid var(--fg);margin:28px 0 0;padding:0}
+@media(max-width:560px){.fx{grid-template-columns:1fr}}
+.fx div{background:var(--pn);padding:14px 16px}
+.fx dt{font:800 1.15rem/1.25 "Unbounded",sans-serif;color:var(--st);overflow-wrap:anywhere}
+.fx dd{margin:4px 0 0;color:var(--mut);font-size:.92rem;line-height:1.4}
+.row{display:flex;align-items:center;gap:4px;margin:10px 0;flex-wrap:wrap}
+.lb{flex:0 0 100%;font-size:.85rem;color:var(--mut)}
+.blk{width:40px;height:40px;display:grid;place-items:center;color:#fff;font:800 .85rem "Unbounded",sans-serif;border:2px solid var(--fg)}
+.pn{border:2px solid var(--fg);background:var(--pn);padding:12px 18px;box-shadow:6px 6px 0 var(--st);margin:16px 6px 8px 0}
+.bar{display:flex;height:38px;border:2px solid var(--fg);overflow:hidden;margin:14px 0 6px;font:800 .75rem "Unbounded",sans-serif}
+.bar i{display:grid;place-items:center;font-style:normal;color:var(--on);background:var(--st)}
+.bar i+i{background:var(--am);color:#12261c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;margin-top:14px}
+.cols div{border-top:4px solid var(--fg);padding-top:10px}
+.cols h3{margin:0 0 6px;font:800 .95rem "Unbounded",sans-serif}.cols p{margin:0;font-size:.95rem}
+.li{display:flex;flex-wrap:wrap;gap:2px 16px;padding:10px 0;border-bottom:2px solid var(--fg)}
+.li b{flex:1 1 190px}.li span{flex:2 1 240px}
+.li em{flex:0 0 auto;align-self:start;border:2px solid var(--fg);padding:0 8px;font-style:normal;font-weight:600;font-size:.8rem}
+.q{padding:16px 0;border-bottom:2px solid var(--fg)}.q p{margin:0}
+.ok,.no{color:var(--on)!important}
+.ok{background:var(--ok)!important}.no{background:var(--no)!important}
+footer{margin-top:48px;font-size:.88rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><div class="wrap"><aside class="rail"><svg viewBox="0 0 380 305" role="img" aria-label="Doi cromozomi 5: unul normal și unul căruia îi lipsește capătul brațului scurt">
+<defs><clipPath id="cp"><rect y="54" width="40" height="40"/><rect y="92" width="40" height="178" rx="20"/></clipPath>
+<g id="chr"><g clip-path="url(#cp)"><rect class="body" y="54" width="40" height="216"/><line class="band" x1="20" y1="54" x2="20" y2="270" stroke-width="44" stroke-dasharray="7 10 4 14 9 6 12 5 8 11 6 16 5 9 7 12 4 10"/></g></g></defs>
+<use href="#chr" x="70"/><use href="#chr" x="200"/>
+<path class="tip" d="M70 40a20 20 0 0 1 40 0v14h-40z"/><path id="tip" class="tip" d="M200 40a20 20 0 0 1 40 0v14h-40z"/>
+<text class="it" x="58" y="82" text-anchor="end">p</text><text class="it" x="58" y="190" text-anchor="end">q</text>
+<text x="118" y="42">5p15</text><text id="lost" x="248" y="42">5p15 pierdut</text>
+<text x="90" y="296" text-anchor="middle">5 normal</text><text x="220" y="296" text-anchor="middle">5 cu deleție</text></svg>
+<button class="btn big" id="del">Simulează deleția</button>
+<p class="cap" id="cap" aria-live="polite">Schemă simplificată. Apasă butonul ca să vezi deleția din brațul scurt (p).</p></aside><main>
+<nav class="top"><a href="#mutatii">Mutații cromozomiale</a><a href="#simptome">Simptome</a><a href="#cauze">Cauze</a><a href="#diagnostic">Diagnostic</a><a href="#alte">Alte boli</a><a href="#quiz">Quiz</a><button class="btn" id="th">Temă clară/închisă</button></nav>
+
+<header class="hero"><div>
+<p class="mut" style="margin:0">Biologie, clasa a XII-a: boli determinate de mutații cromozomiale</p>
+<h1>Sindromul Cri du Chat</h1>
+<p class="lead">„Strigătul pisicii”: ce se întâmplă când un cromozom 5 pierde un fragment din brațul scurt.</p></div>
+</header>
+
+<dl class="fx"><div><dt>1 la 20.000–50.000</dt><dd>nou-născuți afectați</dd></div><div><dt>1963</dt><dd>descris de Jérôme Lejeune</dd></div><div><dt>5p−</dt><dd>deleție în brațul scurt al cromozomului 5</dd></div><div><dt>≈90%</dt><dd>cazuri apărute de novo, adică accidental</dd></div></dl>
+
+<section id="mutatii"><h2>Ce sunt mutațiile cromozomiale?</h2>
+<p>Sunt modificări ale structurii sau ale numărului cromozomilor. Alege un tip și urmărește o hartă de gene notată cu litere.</p>
+<div class="btns" id="mb"></div><div id="mo"></div></section>
+
+<section id="simptome"><h2>Cum se manifestă</h2>
+<p>Alege o categorie. Gravitatea diferă de la un copil la altul, în funcție de mărimea segmentului pierdut.</p>
+<div class="btns" id="sb"></div><div class="pn" id="so"></div></section>
+
+<section id="cauze"><h2>Cum apare sindromul</h2>
+<p>În majoritatea cazurilor, părinții au cariotip normal, iar deleția apare întâmplător.</p>
+<div class="bar" role="img" aria-label="90% de novo, 10% translocație parentală"><i style="flex:90">90% de novo</i><i style="flex:10">10%</i></div>
+<div class="btns" id="cb"></div><div class="pn" id="co"></div>
+<h2 style="margin-top:40px;font-size:1.4rem">Gene pierdute în regiunea 5p</h2>
+<p class="mut">Cercetările asociază regiunea 5p15.3 cu plânsul caracteristic și 5p15.2 cu dizabilitatea intelectuală. Efectul vine din haploinsuficiență: o singură copie a genelor nu ajunge.</p>
+<div class="li"><b>CTNND2</b><span>dezvoltarea și conectarea neuronilor; pierderea lui e legată de dizabilitatea intelectuală</span></div>
+<div class="li"><b>SEMA5A</b><span>ghidarea axonilor în creier; gene candidată pentru tulburările de neurodezvoltare</span></div>
+<div class="li"><b>TERT</b><span>codifică enzima telomeraza, care menține telomerele cromozomilor</span></div></section>
+
+<section id="diagnostic"><h2>Diagnostic și îngrijire</h2>
+<div class="cols"><div><h3>După naștere</h3><p>Semnele clinice (plânsul, trăsăturile feței) sunt confirmate prin analiză cromozomială: cariotip, FISH sau microarray.</p></div>
+<div><h3>Înainte de naștere</h3><p>Deleția poate fi depistată din celulele fetale prelevate prin amniocenteză sau biopsie de vilozități coriale.</p></div>
+<div><h3>Tratament</h3><p>Nu există tratament curativ. Intervenția timpurie (logopedie, kinetoterapie, educație specială) îmbunătățește mult dezvoltarea. Speranța de viață e adesea apropiată de normal.</p></div></div></section>
+
+<section id="alte"><h2>Alte boli produse de mutații cromozomiale</h2>
+<div class="btns" id="fb"></div><div id="al"></div></section>
+
+<section id="quiz"><h2>Verifică-ți cunoștințele</h2><p class="mut" id="sc">Scor: 0/5</p><div id="qz"></div></section>
+<footer class="mut">Surse pentru bibliografie: MedlinePlus Genetics (NIH), Orphanet, GeneReviews (NCBI). Verifică datele cu manualul și cu profesorul.</footer>
+</main></div>
+<script>
+const $=s=>document.querySelector(s);
+function tabs(id,keys,cb){const c=$(id);c.innerHTML=keys.map(k=>`<button class="btn">${k}</button>`).join("");const b=[...c.children];b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.classList.remove("on"));x.classList.add("on");cb(keys[i])});b[0].click()}
+$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+$("#del").onclick=function(){const g=$("#tip").classList.toggle("gone");$("#lost").classList.toggle("on",g);this.textContent=g?"Readu segmentul":"Simulează deleția";$("#cap").textContent=g?"Persoana are un cromozom 5 normal și unul cu deleție. O singură copie a genelor din regiune nu ajunge: haploinsuficiență.":"Schemă simplificată. Apasă butonul ca să vezi deleția din brațul scurt (p)."};
+const N=["A","B","C","D","E","F"];
+const M={
+"Deleție":{r:[N,["A","B","D","E","F"]],l:["Cromozom normal","După deleție: segmentul C a dispărut"],t:"Se pierde un fragment de cromozom, deci și genele de pe el. Cu cât fragmentul e mai mare, cu atât efectele sunt mai grave.",e:"sindromul cri du chat (5p−), sindromul Wolf-Hirschhorn (4p−)"},
+"Duplicație":{r:[N,["A","B","C","D","C","D","E","F"]],l:["Cromozom normal","După duplicație: segmentul C-D apare de două ori"],t:"Un fragment se repetă, deci unele gene sunt prezente în exces.",e:"boala Charcot-Marie-Tooth tip 1A (duplicație pe 17p)"},
+"Inversie":{r:[N,["A","B","E","D","C","F"]],l:["Cromozom normal","După inversie: segmentul C-D-E s-a întors"],t:"Un fragment se rupe și se reinserează în sens invers. Numărul de gene rămâne același, deci efectul e adesea mic, dar poate perturba meioza și fertilitatea.",e:"inversia pericentrică a cromozomului 9, frecvent fără simptome"},
+"Translocație":{r:[N,["U","V","W","X","Y","Z"],["A","B","C","D","Y","Z"],["U","V","W","X","E","F"]],l:["Un cromozom, normal","Alt cromozom, normal","Primul, după schimbul de fragmente","Al doilea, după schimbul de fragmente"],t:"Doi cromozomi neomologi schimbă fragmente. Dacă nu se pierde material genetic, purtătorul e sănătos, dar poate avea descendenți cu deleții sau duplicații.",e:"cromozomul Philadelphia t(9;22) în leucemia mieloidă cronică; translocațiile parentale pot duce la cri du chat"},
+"Aneuploidie":{r:[["21","21"],["21","21","21"]],l:["Normal: 2 copii ale cromozomului 21","Trisomie: 3 copii, 47 de cromozomi în total"],t:"Mutație numerică: lipsește sau se adaugă un cromozom întreg, de obicei din cauza nedisjuncției din meioză.",e:"sindromul Down (47,+21), sindromul Turner (45,X), sindromul Klinefelter (47,XXY)"}};
+tabs("#mb",Object.keys(M),k=>{const m=M[k];$("#mo").innerHTML=m.r.map((r,i)=>`<div class="row"><span class="lb">${m.l[i]}</span>${r.map(c=>`<b class="blk" style="background:${["#e6007e","#00875a","#0a5fd1","#e8590c","#0f8b8d","#6b7d00"][c.charCodeAt(0)%6]}">${c}</b>`).join("")}</div>`).join("")+`<p>${m.t}</p><p class="mut">Exemple: ${m.e}</p>`});
+const S={"Plânsul":"Plânsul sugarului este ascuțit și seamănă cu mieunatul unei pisici, de unde numele sindromului. Se leagă de dezvoltarea laringelui și a sistemului nervos și se estompează de obicei în primii ani de viață.",
+"Fața":"Cap mic (microcefalie), față rotundă la sugar, ochi depărtați (hipertelorism), pliu epicantic, bărbie mică (micrognație) și urechi jos inserate.",
+"Creșterea":"Greutate mică la naștere, tonus muscular scăzut (hipotonie), dificultăți de supt în primele luni și statură mai mică.",
+"Dezvoltarea":"Dizabilitate intelectuală de grad variabil și întârziere în vorbire. Mulți copii învață să comunice prin gesturi și limbaj simplu. Pot apărea hiperactivitate și mișcări repetitive.",
+"Alte probleme":"Pot apărea malformații cardiace congenitale, infecții respiratorii și otite frecvente, strabism și scolioză."};
+tabs("#sb",Object.keys(S),k=>$("#so").textContent=S[k]);
+const I={"De novo (≈90%)":"Deleția apare accidental, de obicei la formarea gameților. Părinții au cariotip normal, iar riscul ca ei să mai aibă un copil cu sindromul este foarte mic.",
+"Translocație parentală (≈10%)":"Un părinte poartă o translocație echilibrată care implică brațul 5p. El nu pierde material genetic, deci e sănătos, dar unii gameți ajung fără segmentul 5p. Riscul de recurență este mai mare, de aceea se recomandă consiliere genetică."};
+tabs("#cb",Object.keys(I),k=>$("#co").textContent=I[k]);
+const A=[["Cri du chat","deleție 5p−","s"],["Wolf-Hirschhorn","deleție 4p−","s"],["Williams","deleție 7q11.23","s"],["Leucemie mieloidă cronică","translocația t(9;22), cromozomul Philadelphia (mutație somatică)","s"],["Down","trisomie 21 (47,+21)","n"],["Edwards","trisomie 18","n"],["Patau","trisomie 13","n"],["Turner","monosomie X (45,X)","n"],["Klinefelter","47,XXY","n"]];
+tabs("#fb",["Toate","Structurale","Numerice"],f=>$("#al").innerHTML=A.filter(a=>f=="Toate"||a[2]==(f=="Structurale"?"s":"n")).map(a=>`<div class="li"><b>${a[0]}</b><span class="mut">${a[1]}</span><em>${a[2]=="s"?"Structurală":"Numerică"}</em></div>`).join(""));
+const Q=[["Ce tip de mutație stă la baza sindromului cri du chat?",["Trisomie 21","Deleție în brațul scurt al cromozomului 5","Translocație t(9;22)","Inversie pe cromozomul X"],1,"Este o deleție 5p−, adică o mutație cromozomială structurală."],
+["Cine a descris sindromul în 1963?",["Gregor Mendel","Thomas H. Morgan","Jérôme Lejeune","James Watson"],2,"Jérôme Lejeune, care a identificat în 1959 și trisomia 21."],
+["Cum este plânsul sugarilor cu acest sindrom?",["Ascuțit, ca mieunatul unei pisici","Răgușit și grav","Aproape absent","La fel ca al altor sugari"],0,"Plânsul ascuțit dă numele sindromului."],
+["Cum apar cele mai multe cazuri?",["Prin moștenire de la un părinte cu aceeași boală","De novo, printr-o deleție apărută accidental","Doar la băieți","Din cauza unei infecții în sarcină"],1,"Aproximativ 90% sunt de novo; circa 10% provin dintr-o translocație echilibrată parentală."],
+["Ce analiză confirmă deleția 5p?",["Electrocardiograma","Testul glicemiei","Radiografia toracică","Analiza cromozomială (cariotip, FISH, microarray)"],3,"Deleția se vede prin metode citogenetice sau moleculare."]];
+let sc=0;
+$("#qz").innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><div class="btns">${q[1].map((o,j)=>`<button class="btn" data-q="${i}" data-o="${j}">${o}</button>`).join("")}</div><p class="mut" hidden></p></div>`).join("");
+$("#qz").onclick=e=>{const b=e.target.closest("button");if(!b)return;const w=b.parentElement;if(w.dataset.d)return;w.dataset.d=1;const q=Q[b.dataset.q],j=+b.dataset.o;w.children[q[2]].classList.add("ok");if(j==q[2])sc++;else b.classList.add("no");const p=w.nextElementSibling;p.hidden=false;p.textContent=q[3];$("#sc").textContent=`Scor: ${sc}/${Q.length}`};
+</script></body></html>
